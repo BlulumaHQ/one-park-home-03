@@ -4,10 +4,12 @@ import towersImg from '@/assets/onepark_homepage_05.jpg';
 import gardenImg from '@/assets/onepark_amenities_02.jpg';
 import livingImg from '@/assets/onepark_interiors_02.jpg';
 
-// Hero 工廠 — H04 Split Screen. Header is fixed and overlays the hero (h-20 / md:h-24),
-// so the hero box includes it: mobile content area = min(560px, 100svh − header − 120px).
+// Hero 工廠 — H04 Split Screen. Header is fixed and transparent over the hero (h-20 / md:h-24),
+// so the hero box = header + per-device target (Hero round 2 sizes):
+// phone 80 + max(440, min(560, 100svh − 200)); tablet 96 + min(70svh, 640);
+// laptop/desktop 96 + min(80svh, 750), capped at 100svh − 64 so the next section peeks, never under 556.
 const HERO_H =
-  'h-[max(520px,min(640px,calc(100svh-120px)))] md:h-[min(74svh,700px)] lg:h-[max(540px,min(80svh,750px,calc(100svh-120px)))]';
+  'h-[max(520px,min(640px,calc(100svh-120px)))] md:h-[calc(min(70svh,640px)+96px)] lg:h-[max(556px,min(calc(80svh+96px),846px,calc(100svh-64px)))]';
 
 const INK = '#2a2622';
 const GOLD = '#d4a67c';
@@ -33,17 +35,17 @@ function Panel({ side = 'left', eyebrow, title, body, main = false, primary, sec
         style={{ background: full ? 'transparent' : 'rgba(42,38,34,0.94)' }}
       >
         <div
-          className={`px-6 pb-20 pt-8 md:px-12 lg:pb-0 lg:pt-24 ${side === 'left' ? 'lg:pl-[calc(24px+5rem)] lg:pr-14 xl:pl-[calc(24px+8rem)]' : 'lg:pl-14 lg:pr-[calc(24px+5rem)] xl:pr-[calc(24px+8rem)]'}`}
+          className={`px-6 pb-20 pt-8 md:px-12 lg:pb-[84px] lg:pt-[120px] ${side === 'left' ? 'lg:pl-[calc(24px+5rem)] lg:pr-14 xl:pl-[calc(24px+8rem)]' : 'lg:pl-14 lg:pr-[calc(24px+5rem)] xl:pr-[calc(24px+8rem)]'}`}
         >
-          <p data-hero-in className="text-label mb-4 md:mb-6" style={{ color: GOLD }}>{eyebrow}</p>
+          <p data-hero-in className="text-label mb-4 md:mb-6 lg:[@media(max-height:800px)]:mb-3" style={{ color: GOLD }}>{eyebrow}</p>
           <H
             data-hero-title
-            className="font-heading text-[clamp(34px,4.4vw,64px)] font-light leading-[1.05] tracking-[0.03em] text-[#f7f5f1]"
+            className="font-heading text-[clamp(34px,min(4.4vw,7.2svh),64px)] font-light leading-[1.05] tracking-[0.03em] text-[#f7f5f1]"
           >
             {title}
           </H>
-          <div data-hero-in className="my-5 h-px w-12 md:my-7" style={{ background: GOLD }} />
-          <p data-hero-in className="mb-7 max-w-[420px] font-body text-sm font-light leading-relaxed text-[#f7f5f1]/80 md:mb-9 md:text-base">
+          <div data-hero-in className="my-5 h-px w-12 md:my-7 lg:[@media(max-height:800px)]:my-4" style={{ background: GOLD }} />
+          <p data-hero-in className="mb-7 max-w-[420px] font-body text-sm font-light leading-relaxed text-[#f7f5f1]/80 md:mb-9 md:text-base lg:[@media(max-height:800px)]:mb-5">
             {body}
           </p>
           <div data-hero-in className="flex flex-wrap gap-3">
